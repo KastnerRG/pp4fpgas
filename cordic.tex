@@ -1,4 +1,4 @@
-%% !TeX root = main.tex
+% !TeX root = main.tex
 
 \chapter{CORDIC}
 \glsresetall
@@ -7,15 +7,11 @@
 \section{Overview}
 \label{subsec:CORDIC_Overview}
 
-%\note{Is this the right place for this? I think it is fine. Just keep the focus on number representation. Do not do anything about pipelining, unrolling, memory partitioning, etc. That will be covered in the DFT chapter (next). Need to integrate the basic ideas of number representation (currently its own separate chapter) into this one. Also need to talk about some of the optimization tricks. E.g., the if/else to selection operator optimization. Can look through students old reports to see other common tricks.}
-
 CORDIC (Coordinate Rotation DIgital Computer) is an efficient technique to calculate trigonometric, hyperbolic, and other mathematical functions. It is a digit-by-digit algorithm that produces one output digit per iteration. This allows us to tune the accuracy of the algorithm to the application requirements; additional iterations produce a more precise output result. Accuracy is another common design evaluation metric alongside performance and resource usage. CORDIC performs simple computations using only addition, subtraction, bit shifting, and table lookups, which are efficient to implement in FPGAs and more generally in hardware. 
 
 \begin{aside}
 The CORDIC method was developed by Jack Volder in the 1950's as a digital solution to replace an analog resolver for real-time navigation on a B-58 bomber. A resolver measures degrees of rotation. At that time hardware implementations of multiply operations were prohibitively expensive and CPUs had a very limited amount of state. Thus the algorithm needed to have low complexity and use simple operations.  Over the years, it has been used in math co-processors \cite{duprat1993cordic}, linear systems \cite{ahmed1982highly}, radar signal processing \cite{andraka1996building}, Fourier transforms \cite{despain1974fourier}, and many other digital signal processing algorithms. It is now commonly used in FPGA designs. \VHLS uses a CORDIC core for calculating trigonometric functions and it is a common element of modern FPGA IP core libraries.
 \end{aside}
-
-%\note{Talk about what HLS optimizations this chapter will focus on (number representation) and optimization of precision vs area and performance. 
 
 The goal of this chapter is to demonstrate how to create an optimized CORDIC core using high-level synthesis. We are gradually increasing the complexity of the types of hardware cores that we are developing as we progress through the book. The CORDIC method is an iterative algorithm; thus most of the computation is performed within a single \lstinline|for| loop. The code itself is not all that complex. However, understanding the code such that we can create an optimal hardware implementation requires deep insight. And a good HLS designer must always understand the computation if they wish to create the optimal design. Thus, we spend the early part of this chapter giving the mathematical and computational background of the CORDIC method.  
 
@@ -448,7 +444,7 @@ Note that it is possible to have any number of bits in a binary number, not just
 Arbitrary precision numbers are even well defined (although not terribly useful) with zero digits.  List all the numbers that are representable with zero digits.
 \end{exercise}
 
-\subsection{Negative numbers}
+\subsection{Negative Numbers}
 Negative numbers are slightly more complicated than positive numbers, partly because there are several common ways to do it.  One simple way is to represent negative numbers with a sign bit, often called \term{signed-magnitude} representation.  This representation just includes an additional bit to the front of the number to indicate whether it is signed or not.  One somewhat odd thing about signed-magnitude representation is that there is more than one way to represent zero.  This tends to make even apparently simple operations, like \lstinline|operator ==()|, more complex to implement.
 \begin{tabularpad}{*{3}{c}|l}
 +/-  & $2^1$ & $2^0$ & signed magnitude  \\
@@ -591,7 +587,7 @@ $\rightarrow$ \parbox{2cm}{Round to\\Nearest\\Even} $\rightarrow$
 \tabspace\\
 
 
-\subsection{Binary arithmetic} 
+\subsection{Binary Arithmetic} 
 \label{sec:arithmetic}
 
 Binary addition is very similar to decimal addition, simply align the binary points and add digits, taking care to correctly handle bits carried from one column to the next.  Note that the result of adding or subtracting two N-bit numbers generally takes N+1 bits to represent correctly without overflow.  The added bit is always an additional most significant bit for fractional numbers
@@ -728,7 +724,7 @@ The standard technique for high-level synthesis starts with a floating point rep
 Change all of the variables in the CORDIC from \lstinline{float} to \lstinline{int}. How does this affect the resource usage? How does it change the latency? How about the throughput? Does the accuracy change?
 \end{exercise} 
 
-\section{Cordic Optimizations}
+\section{CORDIC Optimizations}
 
 In this section, we provide some brief thoughts and suggestions on the best way to optimize the CORDIC function. We focus on how the different optimizations change the precision of the result while providing the ability to trade off between throughput, precision, and area. 
 
